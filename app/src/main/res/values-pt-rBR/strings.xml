@@ -221,11 +221,12 @@ Duração do Animador: %3$.2f</string>
     <!-- Backup and recovery -->
     <string name="settings_backup">Backup e Recuperação</string>
     <string name="backup_app_data">Backup dos Dados</string>
-    <string name="backup_app_data_desc">Salva presets e listas de apps em um arquivo JSON</string>
+    <string name="backup_app_data_desc">Salva presets, perfis, regras, blocos, configurações por app e preferências do app em um arquivo JSON</string>
     <string name="backup_saved">Backup salvo</string>
     <string name="restore_app_data">Restaurar Dados</string>
-    <string name="restore_app_data_desc">Carrega presets e listas de apps de um backup</string>
-    <string name="restore_done">Backup restaurado. Reabra o app para ver</string>
+    <string name="restore_app_data_desc">Restaura a configuração salva. Atalhos, acesso a pastas e histórico não estão incluídos</string>
+    <string name="restore_app_data_confirm">Isso substitui suas configurações atuais pelas do backup. Um backup pode conter comandos de shell executados com o acesso do Shizuku, então restaure apenas arquivos criados por você.</string>
+    <string name="restore_done">Backup restaurado</string>
     <string name="restore_failed">Não foi possível ler esse arquivo de backup</string>
     <string name="revert_everything">Reverter Tudo</string>
     <string name="revert_everything_desc">Desfaz todas as alterações de sistema feitas por este app</string>
@@ -952,8 +953,8 @@ Duração do Animador: %3$.2f</string>
     <string name="setup_step_start_action">Abrir o Shizuku</string>
     <string name="setup_step_allow_title">Permita este app</string>
     <string name="setup_step_allow_body">O Shizuku vai perguntar se o Custom Animator pode usá-lo. Toque em Permitir.</string>
-    <string name="setup_step_allow_action">Pedir acesso</string>
     <string name="setup_step_allow_stuck">Já permitiu, ou o Shizuku mostra o app como ativado? Peça o acesso mesmo assim. Se não resolver, desative e ative o app no Shizuku ou reinicie o Shizuku. Funciona com root e com ADB.</string>
+    <string name="setup_step_allow_action">Pedir acesso</string>
     <string name="setup_step_finish_title">Conclua a configuração</string>
     <string name="setup_step_finish_body">Transfira a permissão. Este é o último passo e normalmente acontece sozinho.</string>
     <string name="setup_step_finish_action">Concluir</string>

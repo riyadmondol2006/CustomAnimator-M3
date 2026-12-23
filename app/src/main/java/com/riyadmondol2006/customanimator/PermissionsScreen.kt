@@ -57,6 +57,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.riyadmondol2006.customanimator.notify.data.RuleType
 import com.riyadmondol2006.customanimator.notify.data.RulesManager
 import com.riyadmondol2006.customanimator.screenshot.ScreenshotFolder
+import com.riyadmondol2006.customanimator.service.ScreenshotWatcherService
 import com.riyadmondol2006.customanimator.utils.ShizukuHelper
 import com.riyadmondol2006.customanimator.utils.ShizukuState
 import kotlinx.coroutines.Dispatchers
@@ -304,7 +305,10 @@ fun rememberPermissionRequester(
     val screenshotFolderLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocumentTree()
     ) { folder ->
-        if (folder != null) ScreenshotFolder.choose(context, folder)
+        if (folder != null) {
+            ScreenshotFolder.choose(context, folder)
+            ScreenshotWatcherService.sync(context)
+        }
         onChanged()
     }
 

@@ -1,3 +1,9 @@
+## 204 - 4.0-M3
+- Shizuku: fixed the app staying without access although Shizuku listed it as on, which showed up most with Shizuku started by root. The app now asks again, and the setup guide says what to do.
+- The setup guide now recognises Sui and AxManager, and no longer says "all set" while Shizuku access is missing.
+- Shortcuts: app long-press shortcuts now also work when Shizuku runs as root.
+- Backups now include profiles, notification rules, custom tiles, per-app settings and tool preferences. Restoring asks first, checks the whole file, then applies tiles and background services right away.
+
 ## 200 - 4.0-M3
 - Custom Animator M3: a fork of CustomAnimator by Ahmet Can Arslan, maintained by riyadmondol2006.
 - New look: own colour palettes (Aurora, Ocean, Ember, Meadow, Graphite or Wallpaper), Plus Jakarta Sans typeface, a floating bottom dock, a new icon and an optional pure black dark mode.

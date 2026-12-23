@@ -6,10 +6,17 @@ import android.content.ComponentName
 import android.graphics.Bitmap
 import android.net.Uri
 import androidx.test.core.app.ApplicationProvider
+import com.riyadmondol2006.customanimator.data.Profile
+import com.riyadmondol2006.customanimator.data.ProfileAnimation
 import com.riyadmondol2006.customanimator.data.SharedItem
 import com.riyadmondol2006.customanimator.data.ShortcutEntry
 import com.riyadmondol2006.customanimator.data.ShortcutType
+import com.riyadmondol2006.customanimator.notify.data.NotificationRule
+import com.riyadmondol2006.customanimator.notify.data.RuleAction
+import com.riyadmondol2006.customanimator.notify.data.RulesManager
+import com.riyadmondol2006.customanimator.screenshot.ScreenshotPrefs
 import com.riyadmondol2006.customanimator.ui.theme.ThemeMode
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -28,6 +35,21 @@ class PrefsManagersTest {
     fun setUp() {
         context = ApplicationProvider.getApplicationContext()
     }
+
+    private fun backupEntry(type: String, value: Any): JSONObject =
+        JSONObject().put("type", type).put("value", value)
+
+    private fun addToggleTile(label: String) = ToggleTileManager(context).addTile(
+        presetKey = "custom",
+        label = label,
+        onCommand = "settings put global example 1",
+        offCommand = "settings put global example 0",
+        readCommand = "settings get global example",
+        onValue = "1",
+        iconKey = "tune",
+        collapsePanel = true,
+        showToast = false
+    )!!
 
     @Test
     fun infoNoticeStartsVisibleAndStaysDismissed() {
@@ -170,8 +192,181 @@ class PrefsManagersTest {
     }
 
     @Test
+    fun backupRestoresProfilesRulesTilesAndPerAppConfiguration() {
+        val profile = Profile(
+            id = "focus",
+            name = "Focus",
+            iconKey = "tune",
+            animation = ProfileAnimation(0.5f, 0.25f, 0f),
+            smallestWidthDp = 450
+        )
+        assertTrue(ProfileManager(context).saveProfile(profile))
+        RulesManager(context).addRule(
+            NotificationRule(
+                id = "rule",
+                packageNames = listOf("com.example.app"),
+                appNames = listOf("Example"),
+                actions = listOf(RuleAction.widget())
+            )
+        )
+        val tile = addToggleTile("Example")
+        PerAppWidthManager(context).setWidth("com.example.app", 450)
+        PerAppRefreshRateManager(context).setRate("com.example.app", 90f)
+        AppThreadingManager(context).setConfig(
+            "com.example.app",
+            AppThreadingConfig(ThreadAffinityMode.BIG, ThreadPriority.HIGH)
+        )
+        GameModeManager(context).setSelectedPackages(setOf("com.example.game"))
+        GameModeExclusionManager(context).setSelectedPackages(setOf("com.example.chat"))
+
+        val json = BackupManager.exportToJson(context)
+        val rulesJson = context.getSharedPreferences("prime_notify_rules", Context.MODE_PRIVATE)
+            .getString("notification_rules_list", null)
+        listOf(
+            "profiles",
+            "prime_notify_rules",
+            "toggle_tiles",
+            "per_app_width",
+            "per_app_refresh_rate",
+            "app_threading",
+            "game_mode_apps",
+            "game_mode_exclusions"
+        ).forEach { name ->
+            assertTrue(context.getSharedPreferences(name, Context.MODE_PRIVATE).edit().clear().commit())
+        }
+
+        assertTrue(BackupManager.importFromJson(context, json))
+        assertEquals(profile, ProfileManager(context).getProfile("focus"))
+        assertEquals(rulesJson, context.getSharedPreferences("prime_notify_rules", Context.MODE_PRIVATE)
+            .getString("notification_rules_list", null))
+        assertEquals(tile, ToggleTileManager(context).getTiles().single())
+        assertEquals(450, PerAppWidthManager(context).getOverrides()["com.example.app"])
+        assertEquals(90f, PerAppRefreshRateManager(context).getOverrides()["com.example.app"]!!, 0.001f)
+        assertEquals(ThreadAffinityMode.BIG, AppThreadingManager(context).getConfigs()["com.example.app"]?.affinity)
+        assertEquals(setOf("com.example.game"), GameModeManager(context).getSelectedPackages())
+        assertEquals(setOf("com.example.chat"), GameModeExclusionManager(context).getSelectedPackages())
+    }
+
+    @Test
+    fun backupPreservesTransientDeviceState() {
+        val screenshots = ScreenshotPrefs(context)
+        screenshots.watcherEnabled = true
+        screenshots.folderUri = "content://screenshots/tree/primary"
+        val alerts = BatteryAlertPrefs(context)
+        alerts.lowEnabled = true
+        alerts.lowNotified = true
+        RulesManager(context).hasProximitySensor()
+
+        val root = JSONObject(BackupManager.exportToJson(context))
+        val preferences = root.getJSONObject("preferences")
+        assertFalse(preferences.getJSONObject("screenshot_actions_prefs").has("screenshot_folder"))
+        assertFalse(preferences.getJSONObject("battery_alerts").has("low_notified"))
+        assertFalse(preferences.getJSONObject("prime_notify_rules").has("has_proximity_sensor"))
+
+        screenshots.watcherEnabled = false
+        alerts.lowEnabled = false
+        assertTrue(BackupManager.importFromJson(context, root.toString()))
+        assertTrue(screenshots.watcherEnabled)
+        assertEquals("content://screenshots/tree/primary", screenshots.folderUri)
+        assertTrue(alerts.lowEnabled)
+        assertTrue(alerts.lowNotified)
+    }
+
+    @Test
+    fun backupLeavesOutRuntimeState() {
+        BatteryTweaksManager.setAppliedPreset(context, BatteryTweaksManager.GROUP_SAVER, "extreme")
+        LiveActivityManager.setEnabled(context, true)
+        RevokedPermissionsStore(context).recordRevoked("com.example.app", listOf("android.permission.CAMERA"))
+        FpsOverlayManager.setEnabled(context, true)
+        FpsOverlayManager.setMetricEnabled(context, SystemMeterMetric.RAM, true)
+        SettingsManager.markOnboardingCompleted(context)
+        SettingsManager.setLastSeenChangelogVersion(context, 203)
+
+        val preferences = JSONObject(BackupManager.exportToJson(context)).getJSONObject("preferences")
+        assertFalse(preferences.has("battery_tweaks"))
+        assertFalse(preferences.has("live_activity_prefs"))
+        assertFalse(preferences.has("auto_permission_disabler_state"))
+        assertFalse(preferences.getJSONObject("fps_overlay_prefs").has("enabled"))
+        assertTrue(preferences.getJSONObject("fps_overlay_prefs").has("metric_ram"))
+        assertFalse(preferences.getJSONObject("custom_animator_prefs").has("onboarding_completed"))
+        assertFalse(preferences.getJSONObject("custom_animator_prefs").has("last_changelog_version"))
+    }
+
+    @Test
+    fun oldBackupImportsWithoutTouchingRuntimeState() {
+        BatteryTweaksManager.setAppliedPreset(context, BatteryTweaksManager.GROUP_SAVER, "light")
+        LiveActivityManager.setEnabled(context, true)
+        RevokedPermissionsStore(context).recordRevoked("com.example.app", listOf("android.permission.CAMERA"))
+        FpsOverlayManager.setEnabled(context, true)
+        SettingsManager.markOnboardingCompleted(context)
+        SettingsManager.setLastSeenChangelogVersion(context, 204)
+
+        val preferences = JSONObject()
+            .put(
+                "custom_animator_prefs",
+                JSONObject()
+                    .put("input_mode", backupEntry("string", "text"))
+                    .put("onboarding_completed", backupEntry("boolean", false))
+                    .put("last_changelog_version", backupEntry("int", 195))
+            )
+            .put("fps_overlay_prefs", JSONObject().put("enabled", backupEntry("boolean", false)))
+            .put("battery_tweaks", JSONObject().put("saver_preset", backupEntry("string", "extreme")))
+            .put("live_activity_prefs", JSONObject().put("enabled", backupEntry("boolean", false)))
+            .put("auto_permission_disabler_state", JSONObject().put("revoked_map", backupEntry("string", "{}")))
+        val json = JSONObject().put("format", 1).put("preferences", preferences).toString()
+
+        assertTrue(BackupManager.importFromJson(context, json))
+        assertEquals("text", SettingsManager.getInputMode(context))
+        assertEquals("light", BatteryTweaksManager.getAppliedPreset(context, BatteryTweaksManager.GROUP_SAVER))
+        assertTrue(LiveActivityManager.isEnabled(context))
+        assertEquals(
+            listOf("android.permission.CAMERA"),
+            RevokedPermissionsStore(context).getRevoked("com.example.app")
+        )
+        assertTrue(FpsOverlayManager.isEnabled(context))
+        assertTrue(SettingsManager.hasCompletedOnboarding(context))
+        assertEquals(204, SettingsManager.getLastSeenChangelogVersion(context))
+    }
+
+    @Test
+    fun backupKeepsLocalStateOfRestoredToggleTilesOnly() {
+        val manager = ToggleTileManager(context)
+        val kept = addToggleTile("Kept")
+        manager.setStoredState(kept.id, true)
+
+        val root = JSONObject(BackupManager.exportToJson(context))
+        val tiles = root.getJSONObject("preferences").getJSONObject("toggle_tiles")
+        assertTrue(tiles.keys().asSequence().none { it.startsWith("state_") })
+
+        val replaced = addToggleTile("Replaced")
+        manager.setStoredState(replaced.id, true)
+        tiles.put("state_${kept.id}", backupEntry("boolean", false))
+        tiles.put("state_unknown", backupEntry("boolean", true))
+
+        assertTrue(BackupManager.importFromJson(context, root.toString()))
+        assertEquals(listOf(kept), manager.getTiles())
+        assertTrue(manager.getStoredState(kept.id))
+        assertFalse(manager.getStoredState(replaced.id))
+        assertFalse(manager.getStoredState("unknown"))
+    }
+
+    @Test
+    fun malformedBackupDoesNotEraseCurrentSettings() {
+        SettingsManager.setInputMode(context, "text")
+        val root = JSONObject(BackupManager.exportToJson(context))
+        root.getJSONObject("preferences")
+            .getJSONObject("custom_animator_prefs")
+            .getJSONObject("input_mode")
+            .put("type", "unknown")
+
+        assertFalse(BackupManager.importFromJson(context, root.toString()))
+        assertEquals("text", SettingsManager.getInputMode(context))
+    }
+
+    @Test
     fun backupRejectsGarbage() {
         assertFalse(BackupManager.importFromJson(context, "definitely not json"))
+        assertFalse(BackupManager.importFromJson(context, JSONObject().put("preferences", JSONObject()).toString()))
     }
 
     @Test

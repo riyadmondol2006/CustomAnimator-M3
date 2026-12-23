@@ -74,6 +74,7 @@ Everything below is new in this fork compared with [upstream CustomAnimator 3.8]
 - Status bar icon hider, system colours (Monet), button remapper, carrier name, alarm revealer
 - Wi-Fi password viewer, hotspot manager, OTP copier, screenshot actions, WhatsApp cleaner
 - Profiles that bundle animation, width, battery, developer and shell settings into one tap
+- Configuration backup and restore for presets, profiles, notification rules, custom tiles, per-app overrides and app preferences (home-screen shortcuts, the notification service switch, notification history and folder access are not included)
 - Notification rules: flash, screen flash, wake, AOD and history
 - Built-in terminal with command suggestions and presets
 - Battery health and battery saver tweaks, plus a live system meter and FPS overlay
@@ -89,8 +90,8 @@ Requires Android 7.0 (API 24) or newer. Some tools need a newer Android version 
 Most tweaks write protected system settings, which needs one of the following:
 
 1. **[Shizuku](https://shizuku.rikka.app/guide/setup/)** (recommended): start it once with wireless debugging (or root), then grant Custom Animator M3 access when asked. This unlocks every feature.
-2. **ADB only**: grant the secure-settings permission once from a computer:
    Root and wireless debugging work the same. If Shizuku lists the app as on but it still has no access, open **Setup guide → Ask for access**, or switch the app off and on in Shizuku.
+2. **ADB only**: grant the secure-settings permission once from a computer:
    ```sh
    adb shell pm grant com.riyadmondol2006.customanimator android.permission.WRITE_SECURE_SETTINGS
    adb shell pm grant com.riyadmondol2006.customanimator android.permission.SET_ANIMATION_SCALE

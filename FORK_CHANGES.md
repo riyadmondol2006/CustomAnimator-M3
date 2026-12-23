@@ -129,6 +129,8 @@ Each of these reported success but had no effect, or misreported its state. Wher
 - Game Mode's on/off button refreshes when you come back to the app (it can be changed from the widget or tile).
 - Width changes arm the 15-second "keep this width?" safety revert before running the command, so it can't be lost when the activity restarts.
 - Preset lists and modes reload after restoring a backup or removing a tile.
+- Backup and restore now cover profiles, notification rules and filters, custom tiles, Game Mode lists, per-app width, refresh rate and threading, battery alerts and tool preferences. The whole file is validated before any settings change. Folder access and records of what is currently running or applied (applied battery preset, tile on/off state, revoked permissions, previous assistant) stay on the device. Home-screen shortcuts and the notification service switch are not part of a backup either.
+- Restoring a backup asks for confirmation, because a backup can contain shell commands, and then enables the restored tiles and starts or stops the background services straight away instead of after the next reboot.
 - Back from Screenshot actions returns to Quick Settings tiles when opened from there.
 - Editors (profile, rule, pattern) are no longer reopened blank after the app is closed mid-edit.
 

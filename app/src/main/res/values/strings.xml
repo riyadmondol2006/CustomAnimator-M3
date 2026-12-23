@@ -473,11 +473,12 @@ Animator Duration: %3$.2f</string>
     <!-- Backup and recovery -->
     <string name="settings_backup">Backup &amp; Recovery</string>
     <string name="backup_app_data">Backup App Data</string>
-    <string name="backup_app_data_desc">Saves presets and app lists to a JSON file</string>
+    <string name="backup_app_data_desc">Saves presets, profiles, rules, tiles, per-app settings and app preferences to JSON</string>
     <string name="backup_saved">Backup saved</string>
     <string name="restore_app_data">Restore App Data</string>
-    <string name="restore_app_data_desc">Loads presets and app lists from a backup file</string>
-    <string name="restore_done">Backup restored. Reopen the app to see it</string>
+    <string name="restore_app_data_desc">Restores your saved configuration. Shortcuts, folder access and history are not included</string>
+    <string name="restore_app_data_confirm">This replaces your current settings with the ones in the backup. A backup can contain shell commands that run with Shizuku access, so only restore files you made yourself.</string>
+    <string name="restore_done">Backup restored</string>
     <string name="restore_failed">Could not read that backup file</string>
     <string name="revert_everything">Revert Everything</string>
     <string name="revert_everything_desc">Undoes every system change made by this app</string>
@@ -1014,8 +1015,8 @@ Ignore a notification from the logs to suppress it in the future.</string>
     <string name="setup_step_start_action">Open Shizuku</string>
     <string name="setup_step_allow_title">Allow this app</string>
     <string name="setup_step_allow_body">Shizuku will ask whether Custom Animator may use it. Tap Allow.</string>
-    <string name="setup_step_allow_action">Ask for access</string>
     <string name="setup_step_allow_stuck">Already allowed it, or Shizuku lists this app as on? Tap Ask for access anyway. If that doesn\'t help, switch the app off and on in Shizuku, or restart Shizuku. Root and ADB both work.</string>
+    <string name="setup_step_allow_action">Ask for access</string>
     <string name="setup_step_finish_title">Finish setup</string>
     <string name="setup_step_finish_body">Hand the permission over. This is the last step, and it usually happens by itself.</string>
     <string name="setup_step_finish_action">Finish</string>

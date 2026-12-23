@@ -85,7 +85,6 @@ import com.riyadmondol2006.customanimator.notify.ui.IgnoredNotificationsSection
 import com.riyadmondol2006.customanimator.notify.ui.LoggingSection
 import com.riyadmondol2006.customanimator.notify.ui.NotifyHomeSection
 import com.riyadmondol2006.customanimator.notify.ui.RulesSection
-import com.riyadmondol2006.customanimator.service.ForegroundAppWatcherService
 import com.riyadmondol2006.customanimator.ui.components.FloatingDock
 import com.riyadmondol2006.customanimator.ui.components.StatusPill
 import com.riyadmondol2006.customanimator.ui.components.StatusTone
@@ -101,19 +100,15 @@ import com.riyadmondol2006.customanimator.utils.SettingsManager
 import com.riyadmondol2006.customanimator.data.AnimatorPreset
 import com.riyadmondol2006.customanimator.data.WidthPreset
 import com.riyadmondol2006.customanimator.utils.AnimationTileSlots
-import com.riyadmondol2006.customanimator.utils.TerminalPresetManager
+import com.riyadmondol2006.customanimator.utils.BackgroundState
 import com.riyadmondol2006.customanimator.utils.TileNumberIcon
 import com.riyadmondol2006.customanimator.utils.WidthTileSlots
-import com.riyadmondol2006.customanimator.utils.TerminalTileSlots
-import com.riyadmondol2006.customanimator.utils.ToggleTileManager
-import com.riyadmondol2006.customanimator.utils.ToggleTileSlots
 import com.riyadmondol2006.customanimator.utils.WidthPresetManager
 import com.riyadmondol2006.customanimator.utils.LocalShizukuAvailable
 import com.riyadmondol2006.customanimator.utils.LocalShizukuPermission
 import com.riyadmondol2006.customanimator.utils.LocalWriteSecureSettings
 import com.riyadmondol2006.customanimator.utils.ProvideShizukuState
 import com.riyadmondol2006.customanimator.utils.ShizukuState
-import com.riyadmondol2006.customanimator.utils.AppScreenShortcuts
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
@@ -181,13 +176,8 @@ class MainActivity : ComponentActivity() {
     private fun syncBackgroundState() {
         val appContext = applicationContext
         lifecycleScope.launch(Dispatchers.IO) {
-            ForegroundAppWatcherService.sync(appContext)
+            BackgroundState.sync(appContext)
             RulesManager(appContext).hasProximitySensor()
-            TerminalTileSlots.sync(appContext, TerminalPresetManager(appContext))
-            ToggleTileSlots.sync(appContext, ToggleTileManager(appContext))
-            WidthTileSlots.sync(appContext, WidthPresetManager(appContext))
-            AnimationTileSlots.sync(appContext, PresetManager(appContext))
-            AppScreenShortcuts.publish(appContext)
         }
     }
 

@@ -2,7 +2,7 @@
 
 **App:** Custom Animator M3 (`com.riyadmondol2006.customanimator`), a fork of [CustomAnimator](https://github.com/AhmetCanArslan/CustomAnimator)
 **Maintainer:** [riyadmondol2006](https://github.com/riyadmondol2006)
-**Last Updated:** October 2026
+**Last Updated:** December 2026
 
 ## Summary
 
@@ -23,6 +23,10 @@ All of the following is kept in the app's private storage (`SharedPreferences`),
 | App preferences (last screen, onboarding consent, service toggles) | Restoring the app's state |
 
 None of this is uploaded, shared, sold, or backed up to any server operated by the developer. You can delete the notification log at any time from **History → Log Settings**, set it to auto-delete after 1/3/7/30 days, or remove everything at once by clearing the app's data or uninstalling it.
+
+## Backups and Exports
+
+When you explicitly choose **Settings → Backup App Data**, Android's document picker lets you choose where to save a JSON copy of your presets, profiles, rules, tiles, per-app configuration and app preferences. Notification history, Wi-Fi credentials, home-screen shortcuts, the notification service switch, folder access and records of what is currently running or applied on the device are not included. The file is written only to the location you select; the app does not upload it. Treat an exported backup as private because it can contain app package names, custom commands and notification-matching rules. Restore only files you made yourself: the commands in a backup run with Shizuku access.
 
 ## Notification Access
 

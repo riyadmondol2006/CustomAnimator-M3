@@ -3,6 +3,7 @@ package com.riyadmondol2006.customanimator
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.animateColorAsState
@@ -56,6 +57,7 @@ import com.riyadmondol2006.customanimator.ui.theme.ThemeMode
 import com.riyadmondol2006.customanimator.ui.theme.pressScale
 import com.riyadmondol2006.customanimator.utils.ChangelogManager
 import com.riyadmondol2006.customanimator.utils.ChangelogRelease
+import com.riyadmondol2006.customanimator.utils.BackgroundState
 import com.riyadmondol2006.customanimator.utils.BackupManager
 import com.riyadmondol2006.customanimator.utils.SystemResetManager
 import kotlinx.coroutines.Dispatchers
@@ -89,6 +91,7 @@ fun SettingsScreen(
     onNavigateToPermissions: () -> Unit
 ) {
     val context = LocalContext.current
+    val activity = LocalActivity.current
     val resources = LocalResources.current
     val openSetup = LocalOpenSetupGuide.current
     val coroutineScope = rememberCoroutineScope()
@@ -96,6 +99,8 @@ fun SettingsScreen(
     var showRevertConfirm by remember { mutableStateOf(false) }
     var changelog by remember { mutableStateOf<List<ChangelogRelease>>(emptyList()) }
     var isReverting by remember { mutableStateOf(false) }
+    var pendingRestore by remember { mutableStateOf<Uri?>(null) }
+    var isRestoring by remember { mutableStateOf(false) }
 
     val toast: (Int) -> Unit = { res ->
         Toast.makeText(context, resources.getString(res), Toast.LENGTH_SHORT).show()
@@ -115,11 +120,7 @@ fun SettingsScreen(
     val restoreLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument()
     ) { uri ->
-        if (uri == null) return@rememberLauncherForActivityResult
-        coroutineScope.launch {
-            val success = withContext(Dispatchers.IO) { BackupManager.restoreBackup(context, uri) }
-            toast(if (success) R.string.restore_done else R.string.restore_failed)
-        }
+        if (uri != null) pendingRestore = uri
     }
 
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
@@ -263,6 +264,50 @@ fun SettingsScreen(
 
     if (changelog.isNotEmpty()) {
         ChangelogDialog(releases = changelog, onDismiss = { changelog = emptyList() })
+    }
+
+    pendingRestore?.let { uri ->
+        AlertDialog(
+            onDismissRequest = { if (!isRestoring) pendingRestore = null },
+            title = { Text(stringResource(R.string.restore_app_data)) },
+            text = { Text(stringResource(R.string.restore_app_data_confirm)) },
+            confirmButton = {
+                Button(
+                    enabled = !isRestoring,
+                    onClick = {
+                        isRestoring = true
+                        coroutineScope.launch {
+                            val success = withContext(Dispatchers.IO) {
+                                BackupManager.restoreBackup(context, uri).also { restored ->
+                                    if (restored) BackgroundState.sync(context)
+                                }
+                            }
+                            isRestoring = false
+                            pendingRestore = null
+                            toast(if (success) R.string.restore_done else R.string.restore_failed)
+                            if (success) activity?.recreate()
+                        }
+                    },
+                    shapes = ButtonDefaults.shapes()
+                ) {
+                    Text(
+                        stringResource(
+                            if (isRestoring) R.string.working else R.string.restore_app_data
+                        )
+                    )
+                }
+            },
+            dismissButton = {
+                Button(
+                    enabled = !isRestoring,
+                    onClick = { pendingRestore = null },
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
+                    shapes = ButtonDefaults.shapes()
+                ) {
+                    Text(stringResource(R.string.cancel))
+                }
+            }
+        )
     }
 
     if (showRevertConfirm) {

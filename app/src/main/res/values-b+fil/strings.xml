@@ -221,11 +221,12 @@ Tagal ng Animator: %3$.2f</string>
     <!-- Backup and recovery -->
     <string name="settings_backup">Backup at Pagbawi</string>
     <string name="backup_app_data">I-backup ang Data ng App</string>
-    <string name="backup_app_data_desc">Sine-save ang mga preset at listahan ng app sa isang JSON file</string>
+    <string name="backup_app_data_desc">Sine-save ang mga preset, profile, rule, tile, setting kada app at kagustuhan sa app sa isang JSON file</string>
     <string name="backup_saved">Na-save ang backup</string>
     <string name="restore_app_data">Ibalik ang Data ng App</string>
-    <string name="restore_app_data_desc">Naglo-load ng mga preset at listahan ng app mula sa isang backup file</string>
-    <string name="restore_done">Naibalik ang backup. Buksan muli ang app para makita ito</string>
+    <string name="restore_app_data_desc">Ibinabalik ang na-save mong configuration. Hindi kasama ang mga shortcut, access sa folder at kasaysayan</string>
+    <string name="restore_app_data_confirm">Papalitan nito ang mga kasalukuyan mong setting ng mga nasa backup. Maaaring may mga shell command ang isang backup na tumatakbo gamit ang access ng Shizuku, kaya ibalik lang ang mga file na ikaw mismo ang gumawa.</string>
+    <string name="restore_done">Naibalik ang backup</string>
     <string name="restore_failed">Hindi mabasa ang backup file na iyon</string>
     <string name="revert_everything">Ibalik ang Lahat</string>
     <string name="revert_everything_desc">Binabawi ang lahat ng pagbabago sa system na ginawa ng app na ito</string>
@@ -952,8 +953,8 @@ Tagal ng Animator: %3$.2f</string>
     <string name="setup_step_start_action">Buksan ang Shizuku</string>
     <string name="setup_step_allow_title">Payagan ang app na ito</string>
     <string name="setup_step_allow_body">Tatanungin ng Shizuku kung puwedeng gamitin ito ng Custom Animator. I-tap ang Allow.</string>
-    <string name="setup_step_allow_action">Humingi ng access</string>
     <string name="setup_step_allow_stuck">Pinayagan mo na, o naka-on ang app sa listahan ng Shizuku? Humingi pa rin ng access. Kung ayaw pa rin, i-off at i-on ang app sa Shizuku, o i-restart ang Shizuku. Gumagana ang root at ADB.</string>
+    <string name="setup_step_allow_action">Humingi ng access</string>
     <string name="setup_step_finish_title">Tapusin ang pag-set up</string>
     <string name="setup_step_finish_body">Ipasa ang pahintulot. Ito ang huling hakbang at kadalasan ay kusang nangyayari.</string>
     <string name="setup_step_finish_action">Tapusin</string>

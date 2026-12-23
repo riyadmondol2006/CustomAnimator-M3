@@ -221,11 +221,12 @@
     <!-- Backup and recovery -->
     <string name="settings_backup">Резервная копия и восстановление</string>
     <string name="backup_app_data">Резервная копия данных</string>
-    <string name="backup_app_data_desc">Сохраняет пресеты и списки приложений в файл JSON</string>
+    <string name="backup_app_data_desc">Сохраняет пресеты, профили, правила, плитки, параметры отдельных приложений и настройки приложения в файл JSON</string>
     <string name="backup_saved">Резервная копия сохранена</string>
     <string name="restore_app_data">Восстановить данные</string>
-    <string name="restore_app_data_desc">Загружает пресеты и списки приложений из резервной копии</string>
-    <string name="restore_done">Копия восстановлена. Откройте приложение заново</string>
+    <string name="restore_app_data_desc">Восстанавливает сохранённую конфигурацию. Ярлыки, доступ к папкам и история не входят в копию</string>
+    <string name="restore_app_data_confirm">Текущие настройки будут заменены настройками из резервной копии. Копия может содержать shell-команды, которые выполняются с доступом Shizuku, поэтому восстанавливайте только файлы, созданные вами.</string>
+    <string name="restore_done">Резервная копия восстановлена</string>
     <string name="restore_failed">Не удалось прочитать этот файл резервной копии</string>
     <string name="revert_everything">Вернуть всё</string>
     <string name="revert_everything_desc">Отменяет все системные изменения, сделанные приложением</string>
@@ -952,8 +953,8 @@
     <string name="setup_step_start_action">Открыть Shizuku</string>
     <string name="setup_step_allow_title">Разрешите доступ приложению</string>
     <string name="setup_step_allow_body">Shizuku спросит, может ли Custom Animator его использовать. Нажмите «Разрешить».</string>
-    <string name="setup_step_allow_action">Запросить доступ</string>
     <string name="setup_step_allow_stuck">Уже разрешили, или Shizuku показывает приложение включённым? Всё равно запросите доступ. Если не помогло, выключите и включите приложение в Shizuku или перезапустите Shizuku. Работает и с root, и с ADB.</string>
+    <string name="setup_step_allow_action">Запросить доступ</string>
     <string name="setup_step_finish_title">Завершите настройку</string>
     <string name="setup_step_finish_body">Передайте разрешение приложению. Это последний шаг, и обычно он выполняется сам.</string>
     <string name="setup_step_finish_action">Завершить</string>

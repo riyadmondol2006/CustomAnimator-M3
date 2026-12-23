@@ -281,11 +281,12 @@ Durata animatore: %3$.2f</string>
     <!-- Backup and recovery -->
     <string name="settings_backup">Backup e ripristino</string>
     <string name="backup_app_data">Esegui backup dei dati</string>
-    <string name="backup_app_data_desc">Salva preset ed elenchi di app in un file JSON</string>
+    <string name="backup_app_data_desc">Salva preset, profili, regole, riquadri, impostazioni per app e preferenze dell\'app in un file JSON</string>
     <string name="backup_saved">Backup salvato</string>
     <string name="restore_app_data">Ripristina i dati</string>
-    <string name="restore_app_data_desc">Carica preset ed elenchi di app da un file di backup</string>
-    <string name="restore_done">Backup ripristinato. Riapri l\'app per vederlo</string>
+    <string name="restore_app_data_desc">Ripristina la configurazione salvata. Scorciatoie, accesso alle cartelle e cronologia non sono inclusi</string>
+    <string name="restore_app_data_confirm">Questo sostituisce le impostazioni attuali con quelle del backup. Un backup può contenere comandi shell eseguiti con l\'accesso di Shizuku, quindi ripristina solo file creati da te.</string>
+    <string name="restore_done">Backup ripristinato</string>
     <string name="restore_failed">Impossibile leggere quel file di backup</string>
     <string name="revert_everything">Annulla tutto</string>
     <string name="revert_everything_desc">Annulla ogni modifica di sistema fatta da questa app</string>
@@ -972,8 +973,8 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="setup_step_start_action">Apri Shizuku</string>
     <string name="setup_step_allow_title">Consenti a questa app</string>
     <string name="setup_step_allow_body">Shizuku chiederà se Custom Animator può usarlo. Tocca Consenti.</string>
-    <string name="setup_step_allow_action">Richiedi accesso</string>
     <string name="setup_step_allow_stuck">Hai già dato il consenso, o Shizuku mostra l\'app come attiva? Richiedi comunque l\'accesso. Se non basta, disattiva e riattiva l\'app in Shizuku, oppure riavvia Shizuku. Funziona sia con root sia con ADB.</string>
+    <string name="setup_step_allow_action">Richiedi accesso</string>
     <string name="setup_step_finish_title">Completa la configurazione</string>
     <string name="setup_step_finish_body">Trasferisci il permesso. È l\'ultimo passaggio e di solito avviene da solo.</string>
     <string name="setup_step_finish_action">Completa</string>

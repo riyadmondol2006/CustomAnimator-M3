@@ -221,11 +221,12 @@ Animatör Süresi: %3$.2f</string>
     <!-- Backup and recovery -->
     <string name="settings_backup">Yedekleme ve Kurtarma</string>
     <string name="backup_app_data">Uygulama Verilerini Yedekle</string>
-    <string name="backup_app_data_desc">Ön ayarları ve uygulama listelerini bir JSON dosyasına kaydeder</string>
+    <string name="backup_app_data_desc">Ön ayarları, profilleri, kuralları, kutucukları, uygulama başına ayarları ve uygulama tercihlerini bir JSON dosyasına kaydeder</string>
     <string name="backup_saved">Yedek kaydedildi</string>
     <string name="restore_app_data">Uygulama Verilerini Geri Yükle</string>
-    <string name="restore_app_data_desc">Ön ayarları ve uygulama listelerini bir yedek dosyasından yükler</string>
-    <string name="restore_done">Yedek geri yüklendi. Görmek için uygulamayı yeniden açın</string>
+    <string name="restore_app_data_desc">Kayıtlı yapılandırmanızı geri yükler. Kısayollar, klasör erişimi ve geçmiş dahil değildir</string>
+    <string name="restore_app_data_confirm">Bu işlem mevcut ayarlarınızı yedektekilerle değiştirir. Bir yedek, Shizuku erişimiyle çalışan kabuk komutları içerebilir; bu yüzden yalnızca kendi oluşturduğunuz dosyaları geri yükleyin.</string>
+    <string name="restore_done">Yedek geri yüklendi</string>
     <string name="restore_failed">Bu yedek dosyası okunamadı</string>
     <string name="revert_everything">Her Şeyi Geri Al</string>
     <string name="revert_everything_desc">Bu uygulamanın yaptığı tüm sistem değişikliklerini geri alır</string>
@@ -956,8 +957,8 @@ Animatör Süresi: %3$.2f</string>
     <string name="setup_step_start_action">Shizuku\'yu aç</string>
     <string name="setup_step_allow_title">Bu uygulamaya izin verin</string>
     <string name="setup_step_allow_body">Shizuku, Custom Animator\'ın kendisini kullanıp kullanamayacağını soracak. İzin Ver\'e dokunun.</string>
-    <string name="setup_step_allow_action">Erişim iste</string>
     <string name="setup_step_allow_stuck">Zaten izin verdiniz mi, ya da Shizuku bu uygulamayı açık mı gösteriyor? Yine de erişim isteyin. İşe yaramazsa uygulamayı Shizuku\'da kapatıp açın veya Shizuku\'yu yeniden başlatın. Root ve ADB ikisi de çalışır.</string>
+    <string name="setup_step_allow_action">Erişim iste</string>
     <string name="setup_step_finish_title">Kurulumu bitirin</string>
     <string name="setup_step_finish_body">İzni uygulamaya aktarın. Bu son adımdır ve genellikle kendiliğinden gerçekleşir.</string>
     <string name="setup_step_finish_action">Bitir</string>

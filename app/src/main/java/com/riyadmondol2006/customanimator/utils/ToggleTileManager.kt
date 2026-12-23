@@ -100,6 +100,15 @@ class ToggleTileManager(context: Context) {
         sharedPreferences.edit().putBoolean(stateKey(id), active).apply()
     }
 
+    fun dropOrphanStates() {
+        val known = getTiles().map { stateKey(it.id) }.toSet()
+        val editor = sharedPreferences.edit()
+        sharedPreferences.all.keys
+            .filter { it.startsWith(STATE_KEY_PREFIX) && it !in known }
+            .forEach { editor.remove(it) }
+        editor.apply()
+    }
+
     fun resolveState(tile: ToggleTile): Boolean {
         if (tile.readCommand.isBlank()) return getStoredState(tile.id)
         val result = ShizukuHelper.executeShellCommandWithOutput(arrayOf("sh", "-c", tile.readCommand))
@@ -118,7 +127,7 @@ class ToggleTileManager(context: Context) {
         return result.isSuccess
     }
 
-    private fun stateKey(id: String) = "state_$id"
+    private fun stateKey(id: String) = STATE_KEY_PREFIX + id
 
     private fun persist(array: JSONArray) {
         sharedPreferences.edit().putString(TILES_KEY, array.toString()).apply()
@@ -155,6 +164,7 @@ class ToggleTileManager(context: Context) {
 
     companion object {
         const val MAX_TILE_SLOTS = 12
+        const val STATE_KEY_PREFIX = "state_"
         private const val TILES_KEY = "tiles_list"
     }
 }
