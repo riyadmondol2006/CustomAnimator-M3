@@ -90,6 +90,7 @@ Most tweaks write protected system settings, which needs one of the following:
 
 1. **[Shizuku](https://shizuku.rikka.app/guide/setup/)** (recommended): start it once with wireless debugging (or root), then grant Custom Animator M3 access when asked. This unlocks every feature.
 2. **ADB only**: grant the secure-settings permission once from a computer:
+   Root and wireless debugging work the same. If Shizuku lists the app as on but it still has no access, open **Setup guide → Ask for access**, or switch the app off and on in Shizuku.
    ```sh
    adb shell pm grant com.riyadmondol2006.customanimator android.permission.WRITE_SECURE_SETTINGS
    adb shell pm grant com.riyadmondol2006.customanimator android.permission.SET_ANIMATION_SCALE

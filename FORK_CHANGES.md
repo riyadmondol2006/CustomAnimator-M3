@@ -72,6 +72,12 @@ The original's write path was already correct for all three scales (an earlier u
 - The terminal could stay stuck in "running" after a rotation, and the Performance Booster re-ran (force-stopping apps again) after a rotation.
 - Corrupt notification-rule data could crash the notification listener on every notification.
 
+**Shizuku started with root (issue #1)**
+- If the Shizuku permission was allowed in Android's own app settings, or the first prompt was missed, a running Shizuku server kept refusing the app while its own list showed the app as on. The app then never asked again until Shizuku was restarted. It now asks again, and the setup guide explains what to do.
+- The setup guide judged Shizuku by the installed app instead of the running server, so Sui and AxManager users saw "not installed". It also said "all set" as soon as secure settings were granted, even when Shizuku access was still missing.
+- "Ask for access" now says what to do when Shizuku gives no answer, instead of doing nothing.
+- App long-press shortcuts were missing from the shortcut picker and saved ones failed to open, because Android rejects the shell package name when the caller is root.
+
 **Security**
 - Quick Settings tiles that run shell actions (terminal, toggle, profile, width, animation and restart System UI) now ask you to **unlock the phone first** when tapped on the lock screen.
 

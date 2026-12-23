@@ -91,6 +91,7 @@
     <string name="action_failed">İşlem başarısız.</string>
     <string name="action_failed_shizuku_not_running">İşlem başarısız. Shizuku çalışmıyor.</string>
     <string name="action_failed_shizuku_permission">İşlem başarısız. Shizuku izni verilmemiş.</string>
+    <string name="shizuku_no_access_hint">Henüz erişim yok. Shizuku\'da bu uygulamayı kapatıp açın veya Shizuku\'yu yeniden başlatın.</string>
     <string name="working">İşleniyor…</string>
     <string name="width_presets">Kaydedilmiş Genişlik Ön Ayarları</string>
     <string name="no_width_presets_saved">Henüz kaydedilmiş genişlik ön ayarı yok. Oluşturmak için + simgesine dokunun!</string>
@@ -956,6 +957,7 @@ Animatör Süresi: %3$.2f</string>
     <string name="setup_step_allow_title">Bu uygulamaya izin verin</string>
     <string name="setup_step_allow_body">Shizuku, Custom Animator\'ın kendisini kullanıp kullanamayacağını soracak. İzin Ver\'e dokunun.</string>
     <string name="setup_step_allow_action">Erişim iste</string>
+    <string name="setup_step_allow_stuck">Zaten izin verdiniz mi, ya da Shizuku bu uygulamayı açık mı gösteriyor? Yine de erişim isteyin. İşe yaramazsa uygulamayı Shizuku\'da kapatıp açın veya Shizuku\'yu yeniden başlatın. Root ve ADB ikisi de çalışır.</string>
     <string name="setup_step_finish_title">Kurulumu bitirin</string>
     <string name="setup_step_finish_body">İzni uygulamaya aktarın. Bu son adımdır ve genellikle kendiliğinden gerçekleşir.</string>
     <string name="setup_step_finish_action">Bitir</string>

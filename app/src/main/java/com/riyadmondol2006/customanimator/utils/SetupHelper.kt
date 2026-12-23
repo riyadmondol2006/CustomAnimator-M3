@@ -32,11 +32,27 @@ object SetupHelper {
     }
 
     fun stage(context: Context): SetupStage {
-        if (ShizukuHelper.hasWriteSecureSettingsPermission(context)) return SetupStage.READY
-        if (!isShizukuInstalled(context)) return SetupStage.NOT_INSTALLED
-        if (!ShizukuHelper.isShizukuAvailable()) return SetupStage.NOT_RUNNING
-        if (!ShizukuHelper.hasShizukuPermission()) return SetupStage.NOT_AUTHORIZED
-        return SetupStage.AUTHORIZED
+        val running = ShizukuHelper.isShizukuAvailable()
+        return stageOf(
+            running = running,
+            authorized = running && ShizukuHelper.hasShizukuPermission(),
+            secureSettings = ShizukuHelper.hasWriteSecureSettingsPermission(context),
+            installed = isShizukuInstalled(context)
+        )
+    }
+
+    // The live server decides, not the package name: Sui and AxManager don't ship moe.shizuku.privileged.api.
+    internal fun stageOf(
+        running: Boolean,
+        authorized: Boolean,
+        secureSettings: Boolean,
+        installed: Boolean
+    ): SetupStage = when {
+        running && !authorized -> SetupStage.NOT_AUTHORIZED
+        secureSettings -> SetupStage.READY
+        running -> SetupStage.AUTHORIZED
+        installed -> SetupStage.NOT_RUNNING
+        else -> SetupStage.NOT_INSTALLED
     }
 
     fun supportsWirelessDebugging(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R

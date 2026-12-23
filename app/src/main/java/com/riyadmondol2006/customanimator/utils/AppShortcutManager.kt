@@ -17,7 +17,7 @@ import org.json.JSONObject
 object AppShortcutManager {
 
     private val service = ShizukuUserService(
-        ShortcutUserService::class.java, "shortcut", daemon = true, revision = 4, IShortcutUserService.Stub::asInterface
+        ShortcutUserService::class.java, "shortcut", daemon = true, revision = 5, IShortcutUserService.Stub::asInterface
     )
 
     @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)

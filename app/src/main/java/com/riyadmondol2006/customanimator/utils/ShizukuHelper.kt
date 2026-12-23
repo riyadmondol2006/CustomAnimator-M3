@@ -12,6 +12,7 @@ import android.util.Log
 import androidx.core.content.ContextCompat
 import com.riyadmondol2006.customanimator.R
 import rikka.shizuku.Shizuku
+import rikka.shizuku.ShizukuProvider
 import java.io.BufferedReader
 import java.io.InputStream
 import java.io.InputStreamReader
@@ -111,13 +112,25 @@ object ShizukuHelper {
     fun isPermissionDeniedForever(): Boolean =
         runCatching { Shizuku.pingBinder() && Shizuku.shouldShowRequestPermissionRationale() }.getOrDefault(false)
 
-    fun requestShizukuPermission(context: Context) {
-        try {
+    fun requestShizukuPermission(): Boolean {
+        return try {
             Shizuku.requestPermission(0)
+            true
         } catch (e: Exception) {
             Log.e(TAG, "Failed to request Shizuku permission: ${e.message}")
+            false
         }
     }
+
+    /**
+     * Allowed in Android's app settings. A running Shizuku server ignores that until it restarts, although its own
+     * app list already shows the app as on.
+     */
+    fun isAllowedInAndroidSettings(context: Context): Boolean =
+        ContextCompat.checkSelfPermission(context, ShizukuProvider.PERMISSION) == PackageManager.PERMISSION_GRANTED
+
+    fun shouldAskAutomatically(context: Context): Boolean =
+        !hasShizukuBeenRequested(context) || isAllowedInAndroidSettings(context)
     
     fun grantWriteSecureSettingsPermission(context: Context): Boolean {
         return try {

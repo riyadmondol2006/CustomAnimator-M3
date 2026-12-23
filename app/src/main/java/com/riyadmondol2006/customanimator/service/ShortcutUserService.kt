@@ -4,13 +4,18 @@ import android.app.PendingIntent
 import android.content.pm.LauncherApps
 import android.content.pm.ShortcutInfo
 import android.os.Build
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
 import android.os.ParcelFileDescriptor
 import android.os.Process
+import android.system.Os
 import android.util.Log
 import androidx.annotation.RequiresApi
 import org.json.JSONArray
 import org.json.JSONObject
+import java.util.concurrent.ExecutionException
+import java.util.concurrent.FutureTask
 
 @RequiresApi(Build.VERSION_CODES.S)
 class ShortcutUserService : IShortcutUserService.Stub() {
@@ -25,6 +30,9 @@ class ShortcutUserService : IShortcutUserService.Stub() {
             .invoke(null, binder)
             ?: error("ILauncherApps unavailable")
     }
+
+    private val startedAsRoot = Process.myUid() == Process.ROOT_UID
+    private val mainHandler = Handler(Looper.getMainLooper())
 
     private val userId: Int by lazy {
         val user = Process.myUserHandle()
@@ -86,9 +94,27 @@ class ShortcutUserService : IShortcutUserService.Stub() {
     private fun hidden(shortcut: ShortcutInfo, name: String): Any? =
         ShortcutInfo::class.java.getMethod(name).invoke(shortcut)
 
-    private fun call(name: String, vararg args: Any?): Any? {
+    private fun call(name: String, vararg args: Any?): Any? = asShell {
         val method = launcherApps.javaClass.methods.firstOrNull { it.name == name } ?: error("$name missing")
-        return method.invoke(launcherApps, *args)
+        method.invoke(launcherApps, *args)
+    }
+
+    /**
+     * LauncherApps wants the calling package to own the calling uid, and no package owns root. The uid a binder call
+     * reports is the main thread's on some kernels and the calling thread's on others, so both have to be the main one.
+     */
+    private fun <T> asShell(block: () -> T): T {
+        if (!startedAsRoot) return block()
+        val task = FutureTask {
+            if (Process.myUid() == Process.ROOT_UID) Os.setuid(Process.SHELL_UID)
+            block()
+        }
+        mainHandler.post(task)
+        return try {
+            task.get()
+        } catch (e: ExecutionException) {
+            throw e.cause ?: e
+        }
     }
 
     private fun respond(action: (JSONObject) -> Unit): String {

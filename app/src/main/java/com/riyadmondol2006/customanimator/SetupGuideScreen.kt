@@ -443,6 +443,17 @@ private fun PhoneOnlySteps(stage: SetupStage) {
                         Toast.LENGTH_SHORT
                     ).show()
                 }
+            },
+            extra = if (stage == SetupStage.NOT_AUTHORIZED) {
+                {
+                    Text(
+                        text = stringResource(R.string.setup_step_allow_stuck),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            } else {
+                null
             }
         )
         SetupStep(

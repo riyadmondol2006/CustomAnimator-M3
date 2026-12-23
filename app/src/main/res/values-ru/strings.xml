@@ -91,6 +91,7 @@
     <string name="action_failed">Действие не выполнено.</string>
     <string name="action_failed_shizuku_not_running">Действие не выполнено. Shizuku не запущен.</string>
     <string name="action_failed_shizuku_permission">Действие не выполнено. Разрешение Shizuku не предоставлено.</string>
+    <string name="shizuku_no_access_hint">Доступа пока нет. В Shizuku выключите и включите это приложение или перезапустите Shizuku.</string>
     <string name="working">Выполняется…</string>
     <string name="width_presets">Сохранённые пресеты ширины</string>
     <string name="no_width_presets_saved">Пресеты ширины ещё не сохранены. Нажмите +, чтобы создать!</string>
@@ -952,6 +953,7 @@
     <string name="setup_step_allow_title">Разрешите доступ приложению</string>
     <string name="setup_step_allow_body">Shizuku спросит, может ли Custom Animator его использовать. Нажмите «Разрешить».</string>
     <string name="setup_step_allow_action">Запросить доступ</string>
+    <string name="setup_step_allow_stuck">Уже разрешили, или Shizuku показывает приложение включённым? Всё равно запросите доступ. Если не помогло, выключите и включите приложение в Shizuku или перезапустите Shizuku. Работает и с root, и с ADB.</string>
     <string name="setup_step_finish_title">Завершите настройку</string>
     <string name="setup_step_finish_body">Передайте разрешение приложению. Это последний шаг, и обычно он выполняется сам.</string>
     <string name="setup_step_finish_action">Завершить</string>

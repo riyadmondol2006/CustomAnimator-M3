@@ -90,6 +90,7 @@
     <string name="action_failed">Azione non riuscita.</string>
     <string name="action_failed_shizuku_not_running">Azione non riuscita. Shizuku non è in esecuzione.</string>
     <string name="action_failed_shizuku_permission">Azione non riuscita. L\'autorizzazione Shizuku non è stata concessa.</string>
+    <string name="shizuku_no_access_hint">Ancora nessun accesso. In Shizuku disattiva e riattiva questa app, o riavvia Shizuku.</string>
     <string name="working">Elaborazione…</string>
     <string name="width_presets">Preset di larghezza salvati</string>
     <string name="no_width_presets_saved">Nessun preset di larghezza salvato. Tocca + per crearne uno!</string>
@@ -972,6 +973,7 @@ Ciò che esegui è interamente sotto la tua responsabilità. Lo sviluppatore di 
     <string name="setup_step_allow_title">Consenti a questa app</string>
     <string name="setup_step_allow_body">Shizuku chiederà se Custom Animator può usarlo. Tocca Consenti.</string>
     <string name="setup_step_allow_action">Richiedi accesso</string>
+    <string name="setup_step_allow_stuck">Hai già dato il consenso, o Shizuku mostra l\'app come attiva? Richiedi comunque l\'accesso. Se non basta, disattiva e riattiva l\'app in Shizuku, oppure riavvia Shizuku. Funziona sia con root sia con ADB.</string>
     <string name="setup_step_finish_title">Completa la configurazione</string>
     <string name="setup_step_finish_body">Trasferisci il permesso. È l\'ultimo passaggio e di solito avviene da solo.</string>
     <string name="setup_step_finish_action">Completa</string>

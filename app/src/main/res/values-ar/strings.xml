@@ -236,6 +236,7 @@
     <string name="action_failed">فشل الإجراء.</string>
     <string name="action_failed_shizuku_not_running">فشل الإجراء. شيزوكو لا يعمل.</string>
     <string name="action_failed_shizuku_permission">فشل الإجراء. لم يُمنح إذن شيزوكو.</string>
+    <string name="shizuku_no_access_hint">لا يوجد وصول بعد. في شيزوكو، أوقف هذا التطبيق ثم شغّله، أو أعد تشغيل شيزوكو.</string>
     <string name="working">جارٍ العمل…</string>
     <string name="width_presets">إعدادات العرض المحفوظة</string>
     <string name="no_width_presets_saved">لا توجد إعدادات عرض محفوظة بعد. اضغط + لإنشاء واحد!</string>
@@ -1000,6 +1001,7 @@
     <string name="setup_step_allow_title">السماح لهذا التطبيق</string>
     <string name="setup_step_allow_body">سيسأل شيزوكو عما إذا كان مسموحًا لـ Custom Animator باستخدامه. اضغط السماح.</string>
     <string name="setup_step_allow_action">طلب الوصول</string>
+    <string name="setup_step_allow_stuck">سمحت له بالفعل، أو يظهر التطبيق مفعّلاً في شيزوكو؟ اطلب الوصول على أي حال. إن لم ينجح ذلك، فأوقف التطبيق ثم شغّله في شيزوكو، أو أعد تشغيل شيزوكو. يعمل مع الروت و ADB.</string>
     <string name="setup_step_finish_title">إنهاء الإعداد</string>
     <string name="setup_step_finish_body">سلّم الإذن. هذه هي الخطوة الأخيرة، وتحدث عادة من تلقاء نفسها.</string>
     <string name="setup_step_finish_action">إنهاء</string>

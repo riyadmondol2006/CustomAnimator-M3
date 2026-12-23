@@ -246,6 +246,7 @@
     <string name="action_failed">Action failed.</string>
     <string name="action_failed_shizuku_not_running">Action failed. Shizuku is not running.</string>
     <string name="action_failed_shizuku_permission">Action failed. Shizuku permission is not granted.</string>
+    <string name="shizuku_no_access_hint">No access yet. In Shizuku, switch this app off and on, or restart Shizuku.</string>
     <string name="working">Working…</string>
     <string name="width_presets">Saved Width Presets</string>
     <string name="no_width_presets_saved">No width presets saved yet. Tap + to create one!</string>
@@ -1014,6 +1015,7 @@ Ignore a notification from the logs to suppress it in the future.</string>
     <string name="setup_step_allow_title">Allow this app</string>
     <string name="setup_step_allow_body">Shizuku will ask whether Custom Animator may use it. Tap Allow.</string>
     <string name="setup_step_allow_action">Ask for access</string>
+    <string name="setup_step_allow_stuck">Already allowed it, or Shizuku lists this app as on? Tap Ask for access anyway. If that doesn\'t help, switch the app off and on in Shizuku, or restart Shizuku. Root and ADB both work.</string>
     <string name="setup_step_finish_title">Finish setup</string>
     <string name="setup_step_finish_body">Hand the permission over. This is the last step, and it usually happens by itself.</string>
     <string name="setup_step_finish_action">Finish</string>
